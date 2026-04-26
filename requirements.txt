@@ -1,0 +1,6 @@
+Django==4.2.7
+tensorflow==2.15.0
+numpy==1.26.2
+Pillow==10.1.0
+scikit-learn==1.3.2
+matplotlib==3.8.2

@@ -1,0 +1,8 @@
+              precision    recall  f1-score   support
+
+      normal     0.9027    0.9975    0.9477       400
+       tumor     0.9991    0.9642    0.9813      1200
+
+    accuracy                         0.9725      1600
+   macro avg     0.9509    0.9808    0.9645      1600
+weighted avg     0.9750    0.9725    0.9729      1600

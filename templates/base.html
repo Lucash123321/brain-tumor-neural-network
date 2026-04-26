@@ -1,0 +1,42 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Анализ МРТ-снимков{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #f5f7fa; }
+        .navbar-brand { font-weight: 600; }
+        .footer { color: #6c757d; font-size: 0.9rem; }
+        .disclaimer { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 16px; border-radius: 4px; }
+        .scan-thumb { max-width: 100%; max-height: 420px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .verdict-card { border: none; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.06); }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-dark bg-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'index' %}">🧠 Диагностика МРТ</a>
+        <span class="navbar-text text-light small">VGG16 · Глубокое обучение</span>
+    </div>
+</nav>
+
+<main class="container pb-5">
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="container py-4 footer text-center">
+    <hr>
+    <p class="disclaimer text-start mb-3">
+        <strong>Важно.</strong> Данный сервис является вспомогательным инструментом и
+        <u>не заменяет</u> консультацию врача. Окончательный диагноз должен ставить только
+        квалифицированный медицинский специалист на основании комплексного обследования.
+    </p>
+    <p class="mb-0">МТУСИ · ВКР · Усачев А. А., БФИ2203</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

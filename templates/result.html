@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}Результат анализа{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card verdict-card">
+            <div class="card-body p-4 text-center">
+                <h2 class="h5 mb-3 text-start">Снимок</h2>
+                <img src="{{ r.image.url }}" alt="МРТ-снимок" class="scan-thumb">
+                <div class="text-muted small mt-3 text-start">
+                    <div><strong>Файл:</strong> {{ r.original_name }}</div>
+                    <div><strong>Размер:</strong> {{ r.file_size|filesizeformat }}</div>
+                    <div><strong>Дата:</strong> {{ r.created_at|date:"d.m.Y H:i" }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card verdict-card mb-3">
+            <div class="card-body p-4">
+                <div class="alert alert-{{ interpretation.level }} mb-3" role="alert">
+                    <h2 class="h4 alert-heading mb-2">{{ interpretation.title }}</h2>
+                    <p class="mb-0">{{ interpretation.message }}</p>
+                </div>
+
+                {% load l10n %}
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span class="fw-semibold">Уверенность модели</span>
+                        <span>{{ r.confidence_percent }}%</span>
+                    </div>
+                    <div class="progress" style="height: 22px;">
+                        {% if interpretation.level == 'danger' %}
+                            <div class="progress-bar bg-danger" role="progressbar"
+                                 style="width: {{ r.confidence_percent|unlocalize }}%">{{ r.confidence_percent }}%</div>
+                        {% elif interpretation.level == 'warning' %}
+                            <div class="progress-bar bg-warning text-dark" role="progressbar"
+                                 style="width: {{ r.confidence_percent|unlocalize }}%">{{ r.confidence_percent }}%</div>
+                        {% else %}
+                            <div class="progress-bar bg-success" role="progressbar"
+                                 style="width: {{ r.confidence_percent|unlocalize }}%">{{ r.confidence_percent }}%</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {% if r.distribution %}
+                    <h3 class="h6 mt-4">Распределение вероятностей</h3>
+                    <ul class="list-group list-group-flush">
+                        {% for cls, p in r.distribution.items %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <span class="text-capitalize">{{ cls }}</span>
+                                <span class="badge bg-secondary">{{ p|floatformat:4 }}</span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+
+                <a href="{% url 'index' %}" class="btn btn-outline-primary mt-4">
+                    ← Загрузить другой снимок
+                </a>
+            </div>
+        </div>
+
+        <div class="disclaimer">
+            <strong>Напоминание.</strong> Результат получен с помощью алгоритма машинного обучения
+            и носит информационный характер. Для постановки диагноза обратитесь к врачу.
+        </div>
+    </div>
+</div>
+{% endblock %}
